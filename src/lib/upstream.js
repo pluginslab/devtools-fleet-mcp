@@ -11,8 +11,13 @@ import { ListRootsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 
 const require = createRequire(import.meta.url);
 const PKG_JSON = require.resolve('chrome-devtools-mcp/package.json');
-const UPSTREAM_BIN = join(dirname(PKG_JSON), 'build/src/bin/chrome-devtools-mcp.js');
-export const UPSTREAM_VERSION = require(PKG_JSON).version;
+// The script path comes from the package's own "bin" field: 1.13.0 moved it from
+// build/src/bin/ to out/Default/gen/src/bin/, and a hard-coded path broke startup.
+const PKG = require(PKG_JSON);
+const BIN_REL = (typeof PKG.bin === 'string' ? PKG.bin : PKG.bin?.['chrome-devtools-mcp'])
+  ?? 'build/src/bin/chrome-devtools-mcp.js';
+const UPSTREAM_BIN = join(dirname(PKG_JSON), BIN_REL);
+export const UPSTREAM_VERSION = PKG.version;
 
 // Performance traces and Lighthouse runs can take minutes.
 const CALL_TIMEOUT_MS = 10 * 60_000;

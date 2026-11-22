@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.1] - 2026-11-22
+
+### Fixed
+
+- **The server failed to start with chrome-devtools-mcp 1.13.0.** 1.13.0 moved its startup script from `build/src/bin/` to `out/Default/gen/src/bin/`, and devtools-fleet had the old path hard-coded, so a fresh install (which `^1.10.1` let pull 1.13.0) closed the connection on startup. The path now comes from the package's own `bin` field, which works for both layouts.
+
 ## [0.5.0] - 2026-11-11
 
 The agent now does the browser work it used to hand to you as terminal commands. Your part is only what needs a person: typing a password, passing 2FA, agreeing to where a login may be used.
