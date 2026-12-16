@@ -377,7 +377,8 @@ chrome-devtools-mcp collects usage statistics by default and may send performanc
 - **Tested on macOS and Linux.** Windows should work apart from reconnect re-adoption, but is untested.
 - **Saved logins cover cookies and `localStorage`.** Not IndexedDB, `sessionStorage` or service worker caches.
 - **Sites with device-bound sessions** (Device Bound Session Credentials) won't accept copied cookies.
-- **Google accounts are not supported.** Google blocks automated sign-in and binds sessions to devices.
+- **Google accounts are not supported.** Google blocks automated sign-in and binds sessions to devices, so a copied Google or IAP login comes back signed out. Use a persistent profile you keep logged in for those (chrome-devtools-mcp `--browserUrl` against a Chrome you started with your own `--user-data-dir`); the agent skill tells agents to look for one.
+- **`state_login` needs a display.** On a headless server it can't open the login window.
 - **Headless can't switch to a window in place.** `browser_restart` relaunches, and the pages reload.
 - **The debugging port is local-only but not authenticated,** the same as chrome-devtools-mcp and every CDP tool: other processes running as your user can drive these browsers.
 

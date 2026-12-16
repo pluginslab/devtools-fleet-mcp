@@ -17,7 +17,8 @@ You run everything here yourself with these tools; don't hand the person termina
 - No fitting state, or its cookies expired? Call state_login({ name, url }): a window opens, the person logs in by hand, you call state_login_finish. Never type credentials yourself.
 - A browser started from a state can only reach that state's allowed origins. Blocked navigations say so; don't try to work around them, ask the person.
 - The person wants to watch: browser_show. They need to type in the page (captcha, 2FA): browser_restart({ headless: false }).
-- A browser won't start: run fleet_doctor before asking the person anything.`;
+- A browser won't start: run fleet_doctor before asking the person anything.
+- Google sign-in, Google IAP and other device-bound logins don't survive being copied into a fresh profile, and state_login needs a display. For those, use a persistent logged-in browser if the person has one set up (see their skills), or say fleet can't do it.`;
 
 export async function startServer() {
   const config = loadConfig();

@@ -28,6 +28,18 @@ When no state fits, or a state's cookies have expired (`state_list` shows the co
 
 The saved state counts as the person's: no agent can overwrite or delete it, and logging in again keeps its allowed origins.
 
+## When a saved state can't work
+
+Fleet copies a login into a fresh profile for every browser. Some logins don't survive that:
+**Google sign-in, Google IAP** (an "access" or Google sign-in screen in front of a staging site),
+and other device-bound sessions. They come back signed out however often the person logs in.
+
+- Don't loop on `state_login` for these. Say that fleet can't hold this login.
+- Use a browser that keeps a persistent, logged-in profile instead, if this machine has one (check
+  the person's skills and CLAUDE.md; e.g. a `qa-browser` skill). Otherwise tell the person.
+- `state_login` needs a visible window. On a machine with no display (an SSH-only server) it
+  can't open one: say so instead of retrying.
+
 ## The allowlist
 
 A browser started from a state only reaches that state's origins. When something is blocked, the tool result says so (`is blocked` / `devtools-fleet blocked N request(s)`).

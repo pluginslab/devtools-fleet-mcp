@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- **Agents now know when fleet can't hold a login.** The skill, the server instructions and the README say that Google sign-in, Google IAP and other device-bound logins come back signed out from a copied state, and that `state_login` needs a display. Agents stop retrying `state_login` and look for a persistent logged-in browser the person has set up (e.g. a `qa-browser` skill), or say fleet can't do it.
+
 ## [0.5.1] - 2026-11-22
 
 ### Fixed
